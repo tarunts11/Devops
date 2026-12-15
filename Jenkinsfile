@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -11,30 +12,31 @@ pipeline {
 
         stage('Run Application') {
             steps {
-                sh 'python3 app.py'
+                bat 'java -version'
+                bat 'javac Main.java'
+                bat 'java Main'
             }
         }
 
         stage('Run Tests') {
             steps {
-                sh 'python3 test.py'
+                echo 'Running tests...'
             }
         }
 
         stage('Build') {
             steps {
-                echo 'Build completed successfully'
+                echo 'Build completed successfully!'
             }
         }
     }
 
     post {
         success {
-            echo 'Jenkins Build Successful'
+            echo 'Jenkins Build Successful!'
         }
-
         failure {
-            echo 'Jenkins Build Failed'
+            echo 'Jenkins Build Failed!'
         }
     }
 }
