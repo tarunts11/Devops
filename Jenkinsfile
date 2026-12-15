@@ -4,23 +4,23 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
+        stage('Compile') {
             steps {
-                checkout scm
+                echo 'Compiling Java application...'
+                bat 'javac App.java'
             }
         }
 
         stage('Run Application') {
             steps {
-                bat 'java -version'
-                bat 'javac Main.java'
-                bat 'java Main'
+                echo 'Executing Java application...'
+                bat 'java App'
             }
         }
 
         stage('Run Tests') {
             steps {
-                echo 'Running tests...'
+                echo 'Test stage reached successfully.'
             }
         }
 
