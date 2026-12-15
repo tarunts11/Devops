@@ -4,6 +4,6 @@ public class App {
     }
 
     public static void main(String[] args) {
-        System.out.println("7 + 9 = " + add(49, 899));
+        System.out.println("7 + 9 = " + add(9, 899));
     }
 }
